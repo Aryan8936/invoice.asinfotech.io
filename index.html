@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional invoice and billing portal" />
+  <title>BillFlow — Professional Billing Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <strong>BillFlow</strong>
+          <span>Billing Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-section="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-section="invoice"><span>＋</span> Create Invoice</button>
+        <button class="nav-item" data-section="items"><span>▦</span> Items</button>
+        <button class="nav-item" data-section="organization"><span>⚙</span> Organization</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="secure-badge"><span>●</span> Data stored locally</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Billing workspace</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <button class="primary-btn" id="headerCreateBtn">＋ New Invoice</button>
+      </header>
+
+      <section class="section active" id="dashboard">
+        <div class="welcome-card">
+          <div>
+            <span class="pill">READY TO BILL</span>
+            <h2>Generate professional invoices in seconds.</h2>
+            <p>Set up your organization once, keep your items ready, then create and print invoices without repetitive data entry.</p>
+            <button class="primary-btn" id="startInvoice">Create an Invoice →</button>
+          </div>
+          <div class="welcome-art">
+            <div class="receipt">
+              <div class="receipt-line wide"></div>
+              <div class="receipt-line"></div>
+              <div class="receipt-row"><span></span><b></b></div>
+              <div class="receipt-row"><span></span><b></b></div>
+              <div class="receipt-row"><span></span><b></b></div>
+              <div class="receipt-total"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>Total Invoices</span><strong id="statInvoices">0</strong><small>Saved in this browser</small></div>
+          <div class="stat-card"><span>Catalog Items</span><strong id="statItems">0</strong><small>Ready for selection</small></div>
+          <div class="stat-card"><span>Invoice Value</span><strong id="statValue">₹0.00</strong><small>Total saved invoice value</small></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h3>Recent Invoices</h3><p>Your latest generated invoices.</p></div>
+            <button class="ghost-btn" id="viewInvoiceSection">View creator</button>
+          </div>
+          <div id="recentInvoices" class="invoice-list empty-state">No invoices yet. Create your first invoice.</div>
+        </div>
+      </section>
+
+      <section class="section" id="organization">
+        <div class="section-heading">
+          <div><h2>Organization details</h2><p>These details appear on every generated invoice.</p></div>
+        </div>
+        <form id="organizationForm" class="panel form-grid">
+          <div class="form-group span-2"><label>Organization / Business Name *</label><input id="orgName" required placeholder="e.g. ABC Enterprises"></div>
+          <div class="form-group"><label>GSTIN / Tax ID</label><input id="orgTax" placeholder="e.g. 09ABCDE1234F1Z5"></div>
+          <div class="form-group"><label>Phone</label><input id="orgPhone" placeholder="+91 98765 43210"></div>
+          <div class="form-group"><label>Email</label><input id="orgEmail" type="email" placeholder="billing@example.com"></div>
+          <div class="form-group"><label>Website</label><input id="orgWebsite" placeholder="www.example.com"></div>
+          <div class="form-group span-2"><label>Address</label><textarea id="orgAddress" rows="3" placeholder="Full business address"></textarea></div>
+          <div class="form-group"><label>City</label><input id="orgCity" placeholder="Varanasi"></div>
+          <div class="form-group"><label>State</label><input id="orgState" placeholder="Uttar Pradesh"></div>
+          <div class="form-group"><label>Pincode</label><input id="orgPincode" placeholder="221001"></div>
+          <div class="form-actions span-2"><button class="primary-btn" type="submit">Save Organization</button><span id="orgSaved" class="success-text"></span></div>
+        </form>
+      </section>
+
+      <section class="section" id="items">
+        <div class="section-heading">
+          <div><h2>Item catalog</h2><p>Add products or services once and reuse them in invoices.</p></div>
+          <button class="primary-btn" id="addItemBtn">＋ Add Item</button>
+        </div>
+        <div class="panel">
+          <div class="toolbar"><input id="itemSearch" class="search" placeholder="Search items by name or description..."></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Description</th><th>Unit Price</th><th>Tax</th><th></th></tr></thead>
+              <tbody id="itemsTable"></tbody>
+            </table>
+          </div>
+          <div id="itemsEmpty" class="empty-state hidden">No items found.</div>
+        </div>
+      </section>
+
+      <section class="section" id="invoice">
+        <div class="section-heading">
+          <div><h2>Create invoice</h2><p>Select only from your saved item catalog and enter customer details.</p></div>
+        </div>
+
+        <div class="invoice-builder">
+          <div class="panel">
+            <div class="panel-title">Invoice details</div>
+            <div class="form-grid compact">
+              <div class="form-group"><label>Invoice Number</label><input id="invoiceNumber"></div>
+              <div class="form-group"><label>Invoice Date</label><input id="invoiceDate" type="date"></div>
+              <div class="form-group"><label>Due Date</label><input id="dueDate" type="date"></div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="panel-title">Customer details</div>
+            <div class="form-grid compact">
+              <div class="form-group span-2"><label>Customer / Company Name *</label><input id="customerName" required placeholder="Customer name"></div>
+              <div class="form-group"><label>Customer Phone</label><input id="customerPhone" placeholder="+91..."></div>
+              <div class="form-group"><label>Customer Email</label><input id="customerEmail" type="email" placeholder="customer@email.com"></div>
+              <div class="form-group"><label>GSTIN / Tax ID</label><input id="customerTax" placeholder="Optional"></div>
+              <div class="form-group"><label>Place / City</label><input id="customerCity" placeholder="City"></div>
+              <div class="form-group span-2"><label>Billing Address</label><textarea id="customerAddress" rows="2" placeholder="Customer billing address"></textarea></div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="items-builder-head">
+              <div class="panel-title">Invoice items</div>
+              <button class="ghost-btn" id="addInvoiceItem">＋ Add Item</button>
+            </div>
+            <div id="invoiceItems"></div>
+            <div id="noInvoiceItems" class="empty-state mini">No items added. Click “Add Item”.</div>
+
+            <div class="divider"></div>
+            <div class="form-group"><label>Notes / Terms</label><textarea id="invoiceNotes" rows="3" placeholder="Payment terms, thank-you note, bank details, etc."></textarea></div>
+          </div>
+
+          <aside class="invoice-preview panel">
+            <div class="preview-top">
+              <span>LIVE PREVIEW</span>
+              <button class="ghost-btn" id="printBtn">🖨 Print Invoice</button>
+            </div>
+            <div id="invoicePreview" class="paper"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="itemModal">
+    <div class="modal-card">
+      <div class="modal-head"><div><h3 id="modalTitle">Add Item</h3><p>Create a reusable catalog item.</p></div><button class="icon-btn" id="closeModal">×</button></div>
+      <form id="itemForm" class="form-grid compact">
+        <input type="hidden" id="editItemId">
+        <div class="form-group span-2"><label>Item Name *</label><input id="itemName" required placeholder="e.g. Website Development"></div>
+        <div class="form-group span-2"><label>Description</label><textarea id="itemDescription" rows="2" placeholder="Short item description"></textarea></div>
+        <div class="form-group"><label>Unit Price (₹) *</label><input id="itemPrice" type="number" min="0" step="0.01" required placeholder="1000"></div>
+        <div class="form-group"><label>Tax (%)</label><input id="itemTax" type="number" min="0" step="0.01" value="0"></div>
+        <div class="form-actions span-2"><button class="ghost-btn" type="button" id="cancelModal">Cancel</button><button class="primary-btn" type="submit">Save Item</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printArea" class="print-only"></div>
+  <script src="script.js"></script>
+</body>
+</html>
